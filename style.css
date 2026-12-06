@@ -124,7 +124,7 @@ a{color:inherit}
 @media(max-width:640px){.bar{justify-content:center}.bar .nav{justify-content:center}.body{font-size:18px}}
 
 /* Optional: navigation at the bottom instead of the top (add class="nav-bottom" to <body>) */
-.footbar{display:none;background:var(--ink);color:var(--bg)}
+.footbar{display:none;background:var(--ink);color:var(--bg);box-shadow:0 50vh 0 50vh var(--ink)} /* the shadow keeps the area under the bar red when Safari bounces past the bottom */
 .footbar .wrap{max-width:calc(680px + 2*max(3vw,16px));display:flex;align-items:center;justify-content:space-between;gap:6px 24px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
 .footbar .brand{font:700 16px/1 Georgia,"Times New Roman",serif;letter-spacing:-.02em;text-decoration:none;padding:6px 0}
 .footbar nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px clamp(12px,1.6vw,20px);font-size:11.5px}
