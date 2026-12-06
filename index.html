@@ -13,7 +13,7 @@
    PICTURE: the work itself — design carousel and article tiles fill the page.
    COLOUR and TYPE: cream #fef5ec and claret #a4243b, light only; Georgia nameplate and heads, Grenze Gotisch section flag, Helvetica body.
    LAYOUT: Tanner's own .ai layout, 1240px, stacking to one column on phones. */
-:root{color-scheme:light;--bg:#fef5ec;--ink:#a4243b;--ph:#e0dbd1;--card:#fef5ec;--line:#d98a95;--tag-ink:#fef5ec}
+:root{color-scheme:light;--bg:#fef5ec;--ink:#a4243b;--ph:#e0dbd1;--card:#fef5ec;--line:#d98a95;--tag-ink:#fef5ec;--text:#0c151d}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
 a{color:inherit}
@@ -43,36 +43,13 @@ a{color:inherit}
   <h1 class="name">Tanner Brown</h1>
   <nav class="nav" aria-label="Main">
     <a href="#">LinkedIn</a>
-    <a href="#about">Bio</a>
+    <a href="#">Bio</a>
     <a href="#">Resume</a>
     <a href="mailto:tanner@tannerkb.com">Email</a>
   </nav>
 </header>
 <hr class="dbl">
 
-<style>
-.intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,44px);padding:clamp(24px,2.6vw,34px) max(3vw,16px)}
-.intro p{margin:0;font-size:15px;line-height:1.55}
-.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;margin:0;padding:0;list-style:none;font-size:15px;line-height:1.65}
-.skills li{padding-left:18px;position:relative}
-.skills li::before{content:"•";position:absolute;left:3px}
-@media(max-width:860px){.intro{grid-template-columns:1fr}}
-</style>
-<section class="wrap intro">
-  <div id="about">
-    <h2 class="sec">About</h2>
-    <p class="just">Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet. Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet.</p>
-  </div>
-  <div>
-    <h2 class="sec">Education</h2>
-    <p class="just">Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet. Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet.</p>
-  </div>
-  <div>
-    <h2 class="sec">Skills</h2>
-    <ul class="skills" id="skills"></ul>
-  </div>
-</section>
-<hr class="dbl">
 
 <style>
 .gd{padding:clamp(22px,2.4vw,32px) 0 0}
@@ -89,7 +66,7 @@ a{color:inherit}
 .piece .ph{aspect-ratio:251/262}
 .piece .meta{border-top:.5px solid var(--ink);margin-top:5px;padding:2px 4px 8px}
 .piece time{display:block;text-align:right;font:italic 300 9px/1.4 "Helvetica Neue",Arial,sans-serif;margin-top:1px}
-.piece h3{margin:1px 0 0;font:400 16px/1.2 Georgia,"Times New Roman",serif;color:#1d1416}
+.piece h3{margin:1px 0 0;font:400 16px/1.2 Georgia,"Times New Roman",serif;color:var(--text)}
 </style>
 <section class="wrap gd" aria-labelledby="gd-t">
   <div class="gd-head">
@@ -108,9 +85,9 @@ a{color:inherit}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr)}
 .cols>.left{padding-right:16px;border-right:.5px solid var(--ink)}
 .cols>.right{padding-left:16px}
-.body{font-size:13px;line-height:1.5;margin:0}
+.body{font-size:13px;line-height:1.5;margin:0;color:var(--text)}
 .body+.body{margin-top:2px}
-.date{display:block;font:italic 400 12px/1.3 "Helvetica Neue",Helvetica,Arial,sans-serif;margin:0 0 8px;opacity:.85}
+.date{display:block;color:var(--text);font:italic 400 12px/1.3 "Helvetica Neue",Helvetica,Arial,sans-serif;margin:0 0 8px;opacity:.85}
 .paper .just{text-align:left}
 .left .ph{aspect-ratio:253/133;margin:0 0 10px}
 .hed{font:700 clamp(18px,1.6vw,21px)/1.2 Georgia,"Times New Roman",serif;margin:0 0 5px;overflow-wrap:anywhere}
@@ -185,7 +162,7 @@ a{color:inherit}
     <p class="foot-name">Tanner Brown</p>
     <nav aria-label="Footer">
       <a href="#">LinkedIn</a>
-      <a href="#about">Bio</a>
+      <a href="#">Bio</a>
       <a href="#">Resume</a>
       <a href="mailto:tanner@tannerkb.com">tanner@tannerkb.com</a>
     </nav>
@@ -196,7 +173,6 @@ a{color:inherit}
 <script>
 {
   // ——— Edit your content here ———
-  const skills = ["Graphic design","News writing","bla","bla","bla","Graphic design","News writing","bla","bla","bla"];
   const pieces = Array.from({length:8},()=>({title:"Title of piece",date:"Sept. 7, 2026",link:"#",img:""}));
   const more = Array.from({length:5},()=>({pub:"The Battalion",title:"Midterm early voting surges in Brazos County",link:"#",img:""}));
   const lorem = "Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.";
@@ -210,10 +186,6 @@ a{color:inherit}
   document.getElementById("today").textContent =
     d.toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});
 
-  // two columns, filled top-to-bottom like the design
-  const half = Math.ceil(skills.length/2);
-  const ordered = skills.slice(0,half).flatMap((s,i)=>[s, skills[half+i]]).filter(Boolean);
-  document.getElementById("skills").innerHTML = ordered.map(s=>`<li>${esc(s)}</li>`).join("");
 
   const track = document.getElementById("track");
   track.innerHTML = pieces.map(p=>`<a class="piece" href="${esc(p.link)}">${pic(p.img,p.title)}<div class="meta"><time>${esc(p.date)}</time><h3>${esc(p.title)}</h3></div></a>`).join("");
