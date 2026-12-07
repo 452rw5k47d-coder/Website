@@ -78,13 +78,13 @@ Russia,tv3,TV-3,TV-3,2021,3.0,statecorp,measured,Gazprom-Media (owned by state-c
 Russia,tv3,TV-3,TV-3,2024,2.6,statecorp,measured,Gazprom-Media (owned by state-controlled Gazprom),,ms2024
 Russia,tv3,TV-3,TV-3,2025,,statecorp,nodata,Gazprom-Media (owned by state-controlled Gazprom),No published figure found for this year.,none
 Russia,tv6,TV-6,TV-6,1999,4.8,oligarch,measured,Boris Berezovsky (75% from June 1999),Shut down in January 2002.,gallup1999
-Russia,tv6,,,2004,,closed,closed,"Shut down in January 2002; its successor, TVS, went off the air in June 2003",,none
-Russia,tv6,,,2012,,closed,closed,Shut down in January 2002,,none
-Russia,tv6,,,2014,,closed,closed,Shut down in January 2002,,none
-Russia,tv6,,,2018,,closed,closed,Shut down in January 2002,,none
-Russia,tv6,,,2021,,closed,closed,Shut down in January 2002,,none
-Russia,tv6,,,2024,,closed,closed,Shut down in January 2002,,none
-Russia,tv6,,,2025,,closed,closed,Shut down in January 2002,,none
+Russia,tv6,TV-6,TV-6,2004,,closed,closed,"Shut down in January 2002; its successor, TVS, went off the air in June 2003",,none
+Russia,tv6,TV-6,TV-6,2012,,closed,closed,Shut down in January 2002,,none
+Russia,tv6,TV-6,TV-6,2014,,closed,closed,Shut down in January 2002,,none
+Russia,tv6,TV-6,TV-6,2018,,closed,closed,Shut down in January 2002,,none
+Russia,tv6,TV-6,TV-6,2021,,closed,closed,Shut down in January 2002,,none
+Russia,tv6,TV-6,TV-6,2024,,closed,closed,Shut down in January 2002,,none
+Russia,tv6,TV-6,TV-6,2025,,closed,closed,Shut down in January 2002,,none
 Russia,tvc,TV Tsentr (TVC),TVC,1999,3.4,state,measured,Moscow city government,In 1999 it backed Moscow Mayor Yuri Luzhkov’s party against the Kremlin.,gallup1999
 Russia,tvc,TV Tsentr (TVC),TVC,2004,2.6,state,measured,Moscow city government,TV season September 2003 to May 2004.,tns2004season
 Russia,tvc,TV Tsentr (TVC),TVC,2012,2.6,state,measured,Moscow city government,,tns2012
