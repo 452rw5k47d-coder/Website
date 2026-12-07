@@ -1,0 +1,20 @@
+country,id,label,short,subs,band,owner,note,source
+Russia,topor,Topor Live,Topor,4124087,anon,Owners not disclosed,,tgstat
+Russia,efir,Pryamoy Efir (Live Broadcast),Pryamoy Efir,3701686,anon,Owners not disclosed,,tgstat
+Russia,ria,RIA Novosti,RIA,3356852,official,State news agency (Rossiya Segodnya),,tgstat
+Russia,smirf,SMI Rossiya ne Moskva,SMI Rossiya,3231790,anon,Owners not disclosed,,tgstat
+Russia,mash,Mash,Mash,3084660,progov,Aram Gabrelyanov’s News Media Holding,Described as pro-Kremlin by OVD-Info.,tgstat;vc;ovd
+Russia,readovka,Readovka,Readovka,2823477,progov,"Reported to take instructions from, and now be owned by an executive of, the Kremlin-linked nonprofit Dialog",,tgstat;meduza23;mt26
+Russia,baza,Baza,Baza,1580781,progov,Bought by Aram Gabrelyanov in 2025,Described as pro-Kremlin with close ties to the security forces.,tgstat;vc;nge
+Russia,meduza,Meduza LIVE,Meduza,1120000,indep,Independent outlet based in Riga; banned in Russia,,tme
+Russia,dozhd,TV Rain (Dozhd),Rain,466000,indep,Independent channel broadcasting from exile,,tme
+Ukraine,trukha,Trukha⚡Ukraine,Trukha,2605671,anon,Owners not disclosed,The Institute of Mass Information found it impossible to publicly establish who controls the Trukha network (2026).,tgstat_ua;imi26
+Ukraine,realwar,Real War (Realna Viina),Real War,1378534,anon,Owner not disclosed by the channel,An investigation by MP Yaroslav Zhelezniak named a likely owner and said the channel pushes messages that benefit the President’s Office (2026).,tgstat_ua;dm26
+Ukraine,ukrseichas,Ukraina Seichas,Ukr. Seichas,1297701,anon,Owner not disclosed by the channel,Named in the same 2026 investigation by MP Yaroslav Zhelezniak.,tgstat_ua;dm26
+Ukraine,tsn_service,Telegram News Service,News Service,1037167,anon,Owners not disclosed,,tgstat_ua
+Ukraine,novyna,NOVYNA,NOVYNA,947489,anon,Owners not disclosed,The Institute of Mass Information found it nearly mirrors Trukha’s news lineup (2026).,tgstat_ua;imi26
+Ukraine,tsn,TSN News,TSN,851298,media,1+1 Media (TV news brand),,tgstat_ua
+Ukraine,airforce,Air Force of the Armed Forces of Ukraine,Air Force,818941,official,Official military channel,,tgstat_ua
+Ukraine,zelensky,Zelenskiy / Official,Zelensky,668000,official,President’s official channel,,tme
+Ukraine,suspilne,Suspilne News,Suspilne,262000,indep,Public broadcaster,,tme
+Ukraine,up,Ukrainska Pravda,Ukr. Pravda,202000,indep,Independent online newspaper,,tme

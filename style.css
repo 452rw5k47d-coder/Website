@@ -167,30 +167,29 @@ a{color:inherit}
 /* TV landscape bubble chart */
 .chart--wide .graphic{position:relative}
 #chart-tv-landscape{position:relative}
-.tvl-controls{display:flex;align-items:flex-end;gap:14px;margin:0 0 6px;font:13px "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--text)}
-.tvl-play{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--text);background:transparent;color:var(--text);display:grid;place-items:center;cursor:pointer;padding:0;margin-bottom:22px;transition:background .15s,color .15s}
-.tvl-play svg{width:14px;height:14px;fill:currentColor}
-.tvl-play:hover,.tvl-play.is-playing{background:var(--text);color:var(--bg)}
-.tvl-play:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.tvl-timeline{flex:1 1 auto;min-width:0;padding-right:16px}
-.tvl-readout{display:flex;align-items:baseline;gap:10px;min-height:30px;white-space:nowrap}
-.tvl-readout__year{font:700 26px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.tvl-readout__note{font-size:12px;opacity:.65}
-.tvl-scrub{position:relative;height:46px;--tvl-pct:0%}
-.tvl-range{-webkit-appearance:none;appearance:none;position:absolute;left:0;right:0;top:6px;width:100%;height:20px;margin:0;background:transparent;cursor:pointer;z-index:2}
+.tvl-controls{display:flex;align-items:center;gap:12px;margin:2px 0 10px;font:12px "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--text)}
+.tvl-play{flex:0 0 auto;width:24px;height:24px;border:0;border-radius:50%;background:transparent;color:var(--text);display:grid;place-items:center;cursor:pointer;padding:0;margin-top:-14px;opacity:.75;transition:opacity .15s}
+.tvl-play svg{width:11px;height:11px;fill:currentColor}
+.tvl-play:hover,.tvl-play.is-playing{opacity:1}
+.tvl-play:focus-visible{outline:1px solid var(--text);outline-offset:2px}
+.tvl-timeline{flex:1 1 auto;min-width:0;padding-right:14px}
+.tvl-readout{display:none}
+.tvl-scrub{position:relative;height:34px;--tvl-pct:0%}
+.tvl-range{-webkit-appearance:none;appearance:none;position:absolute;left:0;right:0;top:0;width:100%;height:16px;margin:0;background:transparent;cursor:pointer;z-index:2}
 .tvl-range:focus{outline:none}
-.tvl-range::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(to right,var(--text) 0,var(--text) var(--tvl-pct),rgba(12,21,29,.18) var(--tvl-pct),rgba(12,21,29,.18) 100%)}
-.tvl-range::-moz-range-track{height:3px;border-radius:2px;background:rgba(12,21,29,.18)}
-.tvl-range::-moz-range-progress{height:3px;border-radius:2px;background:var(--text)}
-.tvl-range::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7.5px;border-radius:50%;background:#fff;border:2px solid var(--text);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .12s}
-.tvl-range::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--text);box-shadow:0 1px 3px rgba(0,0,0,.25)}
-.tvl-range:active::-webkit-slider-thumb{transform:scale(1.15)}
-.tvl-range:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(164,36,59,.35)}
-.tvl-ticks{position:absolute;left:9px;right:9px;top:20px;height:24px;z-index:1}
-.tvl-tick{position:absolute;top:0;transform:translateX(-50%);background:none;border:0;padding:0 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;color:var(--text);font:500 11.5px "Helvetica Neue",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;opacity:.55}
-.tvl-tick__mark{width:1px;height:6px;background:currentColor;margin-bottom:3px}
-.tvl-tick.is-past{opacity:.8}
+.tvl-range::-webkit-slider-runnable-track{height:1px;background:linear-gradient(to right,var(--text) 0,var(--text) var(--tvl-pct),rgba(12,21,29,.2) var(--tvl-pct),rgba(12,21,29,.2) 100%)}
+.tvl-range::-moz-range-track{height:1px;background:rgba(12,21,29,.2)}
+.tvl-range::-moz-range-progress{height:1px;background:var(--text)}
+.tvl-range::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;margin-top:-5px;border-radius:50%;background:var(--text);border:2px solid var(--bg);box-shadow:0 0 0 1px var(--text);transition:transform .12s}
+.tvl-range::-moz-range-thumb{width:9px;height:9px;border-radius:50%;background:var(--text);border:2px solid var(--bg);box-shadow:0 0 0 1px var(--text)}
+.tvl-range:active::-webkit-slider-thumb{transform:scale(1.2)}
+.tvl-range:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 1px var(--text),0 0 0 4px rgba(12,21,29,.15)}
+.tvl-ticks{position:absolute;left:7px;right:7px;top:6px;height:26px;z-index:1}
+.tvl-tick{position:absolute;top:0;transform:translateX(-50%);background:none;border:0;padding:0 3px;cursor:pointer;display:flex;flex-direction:column;align-items:center;color:var(--text);font:400 11px "Helvetica Neue",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;opacity:.5}
+.tvl-tick__mark{width:4px;height:4px;border-radius:50%;background:currentColor;margin:0 0 6px}
+.tvl-tick.is-past{opacity:.6}
 .tvl-tick.is-active{opacity:1;font-weight:700}
+.tvl-tick.is-active .tvl-tick__mark{visibility:hidden}
 .tvl-tick:hover{opacity:1}
 .tvl-head{font:600 11.5px "Helvetica Neue",Helvetica,Arial,sans-serif;fill:var(--text)}
 .tvl-row{font:700 13px "Helvetica Neue",Helvetica,Arial,sans-serif;fill:var(--text)}
@@ -235,3 +234,13 @@ a{color:inherit}
 .ns-event__label{font:11px "Helvetica Neue",Helvetica,Arial,sans-serif;fill:var(--text);opacity:.7}
 .ns-end__name{font-weight:600;font-size:12px}
 .ns-end__value{font-weight:700;font-size:15px}
+
+/* Telegram channel bubble chart */
+#chart-telegram-channels{position:relative}
+.tg-legend{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 20px;margin-top:6px}
+.tg-key__circle{fill:none;stroke:var(--text);stroke-opacity:.45;stroke-dasharray:3 2}
+.tg-key__tick{stroke:var(--text);stroke-opacity:.35}
+.tg-key__label{font:11.5px "Helvetica Neue",Helvetica,Arial,sans-serif;fill:var(--text);opacity:.8}
+.tvl-table td.tg-table__who{text-align:left;white-space:normal}
+/* hover anywhere inside a circle, even hollow ones */
+.tvl-node circle{pointer-events:all}

@@ -8,21 +8,22 @@
   const root = d3.select('#chart-tv-landscape');
   if (!DATA || root.empty()) return;
 
-  const YEARS = [2012, 2014, 2018, 2021, 2024, 2025, 2026];
-  const PARTIAL = { 2026: 'Partial year (see note)' };
-  const PARTIAL_LONG = { 2026: 'partial year: Russian figures cover January to March; Ukrainian figures not yet published' };
+  const YEARS = [2012, 2014, 2018, 2021, 2024, 2025];
+  const PARTIAL = {};
+  const PARTIAL_LONG = {};
   const COUNTRIES = ['Russia', 'Ukraine'];
   const BANDS = [
-    { key: 'state', label: 'State-run or state-coordinated', short: 'State-run' },
-    { key: 'statecorp', label: 'Owned by state companies or Kremlin allies', short: 'State co. / Kremlin ally' },
-    { key: 'oligarch', label: 'Owned by oligarchs', short: 'Oligarch-owned' },
+    { key: 'state', label: 'State-run or state-allied', short: 'State-run / allied' },
+    { key: 'oligarch', label: 'Privately owned (oligarchs or companies)', short: 'Privately owned' },
     { key: 'indep', label: 'Independent or opposition-owned', short: 'Independent / opposition' },
     { key: 'closed', label: 'Shut down or in exile', short: 'Shut / exiled' },
   ];
   const STATE = '#a4243b', PRIVATE = '#6f7a82', TEXT = '#0c151d';
   const isStateBand = b => b === 'state' || b === 'statecorp';
+  // channels owned by state companies or Kremlin allies sit in the same column as state-run ones
+  const colOf = b => b === 'statecorp' ? 'state' : b;
   const AUDIENCE = d => d.country === 'Russia'
-    ? (d.year <= 2021 ? 'all viewers 4+ in cities of 100,000+' : 'all viewers 4+ across Russia') + (d.year === 2026 ? ', Jan.–Mar. 2026' : '')
+    ? (d.year <= 2021 ? 'all viewers 4+ in cities of 100,000+' : 'all viewers 4+ across Russia')
     : 'viewers 18–54 in cities of 50,000+';
 
   let year = YEARS[0];
@@ -111,28 +112,30 @@
     const narrow = width < 560;
     let base, cell, r;
     if (!narrow) {
-      const rowH = 300, headH = 40;
+      const ROWS = { Russia: 440, Ukraine: 300 }, headH = 40;
+      const rowTop = COUNTRIES.map((c, i) => COUNTRIES.slice(0, i).reduce((a, k) => a + ROWS[k], 0));
+      const totalH = COUNTRIES.reduce((a, k) => a + ROWS[k], 0);
       base = createBase({
-        container: holder, height: headH + rowH * 2 + 10,
+        container: holder, height: headH + totalH + 10,
         margin: { top: headH, right: 4, bottom: 0, left: 64 },
         xAxis: d3.axisBottom().ticks(0), yAxis: d3.axisLeft().ticks(0), xAxisGap: 0,
       });
       const colW = base.width / BANDS.length;
-      r = d3.scaleSqrt().domain([0, 15]).range([0, Math.min(34, colW * 0.36)]);
-      cell = (bi, ci) => ({ x0: bi * colW, x1: (bi + 1) * colW, y0: ci * rowH, y1: (ci + 1) * rowH });
+      r = d3.scaleSqrt().domain([0, 15]).range([0, Math.min(32, colW * 0.22)]);
+      cell = (bi, ci) => ({ x0: bi * colW, x1: (bi + 1) * colW, y0: rowTop[ci], y1: rowTop[ci] + ROWS[COUNTRIES[ci]] });
       const cols = base.g.append('g');
       BANDS.forEach((bd, i) => {
-        if (i > 0) cols.append('line').attr('class', 'tvl-divider').attr('x1', i * colW).attr('x2', i * colW).attr('y1', -headH + 4).attr('y2', rowH * 2);
+        if (i > 0) cols.append('line').attr('class', 'tvl-divider').attr('x1', i * colW).attr('x2', i * colW).attr('y1', -headH + 4).attr('y2', totalH);
         const t = base.svg.append('text').attr('class', 'tvl-head')
           .attr('x', base.margin.left + i * colW + colW / 2).attr('y', 12).attr('text-anchor', 'middle');
         wrap(t, bd.label, colW - 6);
       });
       COUNTRIES.forEach((c, i) => {
-        if (i > 0) base.g.append('line').attr('class', 'tvl-rowline').attr('x1', 0).attr('x2', base.width).attr('y1', rowH * i).attr('y2', rowH * i);
-        base.svg.append('text').attr('class', 'tvl-row').attr('x', 0).attr('y', base.margin.top + rowH * i + rowH / 2).text(c);
+        if (i > 0) base.g.append('line').attr('class', 'tvl-rowline').attr('x1', 0).attr('x2', base.width).attr('y1', rowTop[i]).attr('y2', rowTop[i]);
+        base.svg.append('text').attr('class', 'tvl-row').attr('x', 0).attr('y', base.margin.top + rowTop[i] + ROWS[c] / 2).text(c);
       });
     } else {
-      const bandH = { state: 180, statecorp: 165, oligarch: 270, indep: 95, closed: 150 };
+      const bandH = { state: 470, oligarch: 290, indep: 95, closed: 150 };
       const headH = 22, labH = 18;
       const tops = []; let acc = 0;
       BANDS.forEach(bd => { tops.push(acc); acc += bandH[bd.key]; });
@@ -154,10 +157,28 @@
       });
     }
     base.svg.attr('role', 'img').attr('aria-label',
-      'Bubble chart of the largest TV channels in Russia and Ukraine from 2012 to 2024, grouped by who owns them and sized by audience share. Use the year buttons to change the year; a data table follows the chart.');
+      'Bubble chart of the largest TV channels in Russia and Ukraine from 2012 to 2025, grouped by who owns them and sized by audience share. Use the year buttons to change the year; a data table follows the chart.');
     L = { base, cell, r, narrow, nodes: base.g.append('g').attr('class', 'tvl-nodes') };
     positions = {};
     render(0);
+    drawKey();
+  }
+
+  // size key: reference circles
+  function drawKey() {
+    const key = d3.select('#chart-tv-landscape-key');
+    if (key.empty()) return;
+    key.html('');
+    const vals = [3, 14];
+    const rr = vals.map(v => L.r(v));
+    const h = rr[1] * 2 + 4, w = rr[1] * 2 + 120;
+    const svg = key.append('svg').attr('width', w).attr('height', h).attr('aria-hidden', 'true');
+    vals.forEach((v, i) => {
+      const cy = h - 2 - rr[i];
+      svg.append('circle').attr('cx', rr[1] + 1).attr('cy', cy).attr('r', rr[i]).attr('class', 'tg-key__circle');
+      svg.append('line').attr('x1', rr[1] + 1).attr('x2', rr[1] * 2 + 10).attr('y1', cy - rr[i]).attr('y2', cy - rr[i]).attr('class', 'tg-key__tick');
+      svg.append('text').attr('x', rr[1] * 2 + 14).attr('y', cy - rr[i]).attr('dy', '0.35em').attr('class', 'tg-key__label').text(v + '% of TV viewers');
+    });
   }
 
   function wrap(textSel, str, maxW) {
@@ -176,7 +197,7 @@
   function frame(y) {
     const rows = DATA.rows.filter(d => d.year === y);
     return rows.map(d => {
-      const c = L.cell(BANDS.findIndex(b => b.key === d.band), COUNTRIES.indexOf(d.country));
+      const c = L.cell(BANDS.findIndex(b => b.key === colOf(d.band)), COUNTRIES.indexOf(d.country));
       const rad = d.share == null ? (L.narrow ? 8 : 10) : Math.max(4, L.r(d.share));
       const prev = positions[d.id];
       const cx = (c.x0 + c.x1) / 2, cy = (c.y0 + c.y1) / 2;
@@ -195,7 +216,12 @@
       .force('y', d3.forceY(d => d.cy).strength(L.narrow ? 0.2 : 0.12))
       .force('collide', d3.forceCollide(d => labelOut(d) ? d.rad + 16 : d.rad + 7).iterations(4))
       .stop();
-    for (let i = 0; i < 220; i++) sim.tick();
+    const clampAll = () => nodes.forEach(d => {
+      const pad = d.rad + 5, c = d.c;
+      d.x = Math.max(c.x0 + pad, Math.min(c.x1 - pad, d.x));
+      d.y = Math.max(c.y0 + pad, Math.min(c.y1 - pad - (labelOut(d) ? 14 : 0), d.y));
+    });
+    for (let i = 0; i < 300; i++) { sim.tick(); clampAll(); }
     nodes.forEach(d => {
       const pad = d.rad + 5, c = d.c;
       d.x = Math.max(c.x0 + pad, Math.min(c.x1 - pad, d.x));
@@ -240,7 +266,7 @@
     const share = d.share == null
       ? (d.status === 'nodata' ? 'no published figure' : d.status === 'pending' ? 'figure not published yet' : d.status === 'merged' ? 'counted in the telethon' : 'audience not measured')
       : `${d.share}% of ${d.country === 'Russia' ? 'viewers' : 'viewers 18–54'}`;
-    return `${d.label}, ${d.country}, ${d.year}: ${share}. ${BANDS.find(b => b.key === d.band).label}. ${d.owner}.`;
+    return `${d.label}, ${d.country}, ${d.year}: ${share}. ${BANDS.find(b => b.key === colOf(d.band)).label}. ${d.owner}.`;
   }
 
   function showTip(e, d) {
@@ -261,7 +287,7 @@
   // highlight one circle: full fill, solid stroke, others fade back
   function hot(el, e, d) {
     L.nodes.selectAll('.tvl-node').classed('is-hot', false);
-    d3.select(el).classed('is-hot', true).raise();
+    d3.select(el).classed('is-hot', true);
     holder.classed('has-hot', true);
     showTip(e, d);
   }
@@ -278,7 +304,7 @@
   if (!tableWrap.empty()) {
     const ids = Array.from(new Set(DATA.rows.map(d => d.id)));
     const tbl = tableWrap.append('table').attr('class', 'tvl-table');
-    tbl.append('thead').append('tr').selectAll('th').data(['Channel', 'Country', ...YEARS]).join('th').text(d => d === 2026 ? '2026*' : d);
+    tbl.append('thead').append('tr').selectAll('th').data(['Channel', 'Country', ...YEARS]).join('th').text(d => d);
     tbl.append('tbody').selectAll('tr').data(ids).join('tr').each(function (id) {
       const rows = DATA.rows.filter(d => d.id === id);
       const tr = d3.select(this);
