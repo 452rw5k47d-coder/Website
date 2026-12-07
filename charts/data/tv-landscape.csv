@@ -1,4 +1,6 @@
 country,id,label,short,year,share,band,status,owner,note,source
+Russia,c1,Channel One (ORT),Ch. One,1999,30.4,state,measured,"ORT: 51% state; the other 49% was held by partners led by Boris Berezovsky, who steered the channel",Called ORT until 2002. Backed Putin and the Kremlin’s new party in the 1999 election.,gallup1999
+Russia,c1,Channel One,Ch. One,2004,25.9,state,measured,51% state; Berezovsky’s 49% was sold in 2001 and is held by Kremlin-friendly owners,TV season September 2003 to May 2004.,tns2004season
 Russia,c1,Channel One,Ch. One,2012,13.7,state,measured,Majority state-owned; National Media Group holds a minority stake,,tns2012
 Russia,c1,Channel One,Ch. One,2014,14.5,state,measured,Majority state-owned; National Media Group holds a minority stake,,tns2014
 Russia,c1,Channel One,Ch. One,2018,11.8,state,measured,Majority state-owned; National Media Group holds a minority stake,,ms2018
@@ -17,12 +19,16 @@ Russia,dom,Domashny,Domash.,2018,3.1,oligarch,measured,"UTH (Ivan Tavrin), which
 Russia,dom,Domashny,Domash.,2021,4.0,statecorp,measured,National Media Group and state bank VTB (bought in December 2018),Moved into the Kremlin-allied National Media Group in December 2018.,ms2021
 Russia,dom,Domashny,Domash.,2024,5.1,statecorp,measured,National Media Group and state bank VTB,,ms2024
 Russia,dom,Domashny,Domash.,2025,5.2,statecorp,measured,National Media Group and state bank VTB,,ms2025
+Russia,ntv,NTV,NTV,1999,17.0,oligarch,measured,Vladimir Gusinsky’s Media-Most (70%) and Gazprom (30%),Privately run and often critical of the Kremlin until Gazprom-Media took control in 2001.,gallup1999
+Russia,ntv,NTV,NTV,2004,11.7,statecorp,measured,Gazprom-Media (took control in April 2001),TV season September 2003 to May 2004.,tns2004season
 Russia,ntv,NTV,NTV,2012,14.0,statecorp,measured,Gazprom-Media (state-controlled Gazprom),,tns2012
 Russia,ntv,NTV,NTV,2014,11.2,statecorp,measured,Gazprom-Media (state-controlled Gazprom),,tns2014
 Russia,ntv,NTV,NTV,2018,9.3,statecorp,measured,Gazprom-Media (state-controlled Gazprom),,ms2018
 Russia,ntv,NTV,NTV,2021,8.6,statecorp,measured,Gazprom-Media (state-controlled Gazprom),,ms2021
 Russia,ntv,NTV,NTV,2024,9.5,statecorp,measured,Gazprom-Media (state-controlled Gazprom),,ms2024
 Russia,ntv,NTV,NTV,2025,9.5,statecorp,measured,Gazprom-Media (state-controlled Gazprom),,ms2025
+Russia,r1,Russia-1,Russia-1,1999,16.7,state,measured,State-owned (VGTRK),Called RTR until 2002.,gallup1999
+Russia,r1,Russia-1,Russia-1,2004,20.7,state,measured,State-owned (VGTRK),TV season September 2003 to May 2004.,tns2004season
 Russia,r1,Russia-1,Russia-1,2012,13.3,state,measured,State-owned (VGTRK),,tns2012
 Russia,r1,Russia-1,Russia-1,2014,13.2,state,measured,State-owned (VGTRK),,tns2014
 Russia,r1,Russia-1,Russia-1,2018,12.9,state,measured,State-owned (VGTRK),,ms2018
@@ -41,18 +47,24 @@ Russia,rain,TV Rain (Dozhd),Rain,2018,,indep,unmeasured,Independent (Natalya Sin
 Russia,rain,TV Rain (Dozhd),Rain,2021,,indep,unmeasured,Independent (Natalya Sindeyeva),Not included in the national ratings panel.,rain
 Russia,rain,TV Rain (Dozhd),Rain,2024,,closed,exiled,Independent (Natalya Sindeyeva),Blocked in Russia in March 2022; now broadcasts from abroad (Dutch license since January 2023).,rain
 Russia,rain,TV Rain (Dozhd),Rain,2025,,closed,exiled,Independent (Natalya Sindeyeva),Broadcasting from abroad since 2022.,rain
+Russia,ren,REN TV,REN,1999,3.9,oligarch,measured,Privately owned (founded by Irena Lesnevskaya),,gallup1999
+Russia,ren,REN TV,REN,2004,5.1,statecorp,measured,70% held by state-controlled electricity company RAO UES,TV season September 2003 to May 2004.,tns2004season
 Russia,ren,REN TV,REN,2012,5.2,statecorp,measured,National Media Group (founded by Putin associate Yuri Kovalchuk),,tns2012
 Russia,ren,REN TV,REN,2014,4.1,statecorp,measured,National Media Group (founded by Putin associate Yuri Kovalchuk),,tns2014
 Russia,ren,REN TV,REN,2018,5.3,statecorp,measured,National Media Group (founded by Putin associate Yuri Kovalchuk),,ms2018
 Russia,ren,REN TV,REN,2021,4.8,statecorp,measured,National Media Group (founded by Putin associate Yuri Kovalchuk),,ms2021
 Russia,ren,REN TV,REN,2024,6.9,statecorp,measured,National Media Group (founded by Putin associate Yuri Kovalchuk),,ms2024
 Russia,ren,REN TV,REN,2025,6.7,statecorp,measured,National Media Group (founded by Putin associate Yuri Kovalchuk),,ms2025
+Russia,sts,STS,STS,1999,5.6,oligarch,measured,Privately owned network,,gallup1999
+Russia,sts,STS,STS,2004,9.9,oligarch,measured,CTC Media (privately owned),TV season September 2003 to May 2004.,tns2004season
 Russia,sts,STS,STS,2012,6.7,oligarch,measured,CTC Media (majority owned by Sweden’s MTG and public shareholders),,tns2012
 Russia,sts,STS,STS,2014,5.8,oligarch,measured,CTC Media (majority owned by Sweden’s MTG and public shareholders),,tns2014_sostav
 Russia,sts,STS,STS,2018,4.9,oligarch,measured,"UTH (Ivan Tavrin), which bought it in 2016 after a law capped foreign ownership of Russian media",,rospechat2018
 Russia,sts,STS,STS,2021,4.6,statecorp,measured,National Media Group and state bank VTB (bought in December 2018),Moved into the Kremlin-allied National Media Group in December 2018.,ms2021
 Russia,sts,STS,STS,2024,4.4,statecorp,measured,National Media Group and state bank VTB,,ms2024
 Russia,sts,STS,STS,2025,4.0,statecorp,measured,National Media Group and state bank VTB,,ms2025
+Russia,tnt,TNT,TNT,1999,3.2,oligarch,measured,Vladimir Gusinsky’s Media-Most,Taken over by Gazprom-Media with NTV in 2001.,gallup1999
+Russia,tnt,TNT,TNT,2004,6.2,statecorp,measured,Gazprom-Media (since 2001),TV season September 2003 to May 2004.,tns2004season
 Russia,tnt,TNT,TNT,2012,7.6,statecorp,measured,Gazprom-Media (owned by state-controlled Gazprom),,tns2012
 Russia,tnt,TNT,TNT,2014,6.8,statecorp,measured,Gazprom-Media (owned by state-controlled Gazprom),,tns2014_sostav
 Russia,tnt,TNT,TNT,2018,4.9,statecorp,measured,Gazprom-Media (owned by state-controlled Gazprom),,rospechat2018
@@ -65,6 +77,16 @@ Russia,tv3,TV-3,TV-3,2018,2.9,statecorp,measured,Gazprom-Media (owned by state-c
 Russia,tv3,TV-3,TV-3,2021,3.0,statecorp,measured,Gazprom-Media (owned by state-controlled Gazprom),,ms2021
 Russia,tv3,TV-3,TV-3,2024,2.6,statecorp,measured,Gazprom-Media (owned by state-controlled Gazprom),,ms2024
 Russia,tv3,TV-3,TV-3,2025,,statecorp,nodata,Gazprom-Media (owned by state-controlled Gazprom),No published figure found for this year.,none
+Russia,tv6,TV-6,TV-6,1999,4.8,oligarch,measured,Boris Berezovsky (75% from June 1999),Shut down in January 2002.,gallup1999
+Russia,tv6,,,2004,,closed,closed,"Shut down in January 2002; its successor, TVS, went off the air in June 2003",,none
+Russia,tv6,,,2012,,closed,closed,Shut down in January 2002,,none
+Russia,tv6,,,2014,,closed,closed,Shut down in January 2002,,none
+Russia,tv6,,,2018,,closed,closed,Shut down in January 2002,,none
+Russia,tv6,,,2021,,closed,closed,Shut down in January 2002,,none
+Russia,tv6,,,2024,,closed,closed,Shut down in January 2002,,none
+Russia,tv6,,,2025,,closed,closed,Shut down in January 2002,,none
+Russia,tvc,TV Tsentr (TVC),TVC,1999,3.4,state,measured,Moscow city government,In 1999 it backed Moscow Mayor Yuri Luzhkov’s party against the Kremlin.,gallup1999
+Russia,tvc,TV Tsentr (TVC),TVC,2004,2.6,state,measured,Moscow city government,TV season September 2003 to May 2004.,tns2004season
 Russia,tvc,TV Tsentr (TVC),TVC,2012,2.6,state,measured,Moscow city government,,tns2012
 Russia,tvc,TV Tsentr (TVC),TVC,2014,3.1,state,measured,Moscow city government,,tns2014_sostav
 Russia,tvc,TV Tsentr (TVC),TVC,2018,3.0,state,measured,Moscow city government,,rospechat2018
@@ -81,12 +103,15 @@ Ukraine,112,112 Ukraine,112,2018,0.89,indep,measured,"Owned by Taras Kozak, an a
 Ukraine,112,112 Ukraine,112,2021,,closed,closed,"Owned by Taras Kozak, an ally of pro-Russian politician Viktor Medvedchuk",Taken off air by sanctions in February 2021.,palikot
 Ukraine,112,112 Ukraine,112,2024,,closed,closed,"Owned by Taras Kozak, an ally of pro-Russian politician Viktor Medvedchuk",Off air since February 2021.,palikot
 Ukraine,112,112 Ukraine,112,2025,,closed,closed,"Owned by Taras Kozak, an ally of pro-Russian politician Viktor Medvedchuk",Off air since February 2021.,palikot
+Ukraine,1p1,1+1,1+1,2004,21.02,statecorp,measured,Studio 1+1 (part-owned by Central European Media Enterprises); reported to be controlled by Medvedchuk’s SDPU(o),"All viewers, not 18–54.",gfk2004
 Ukraine,1p1,1+1,1+1,2012,9.67,oligarch,measured,Ihor Kolomoisky (1+1 Media),,ua_wiki_1p1
 Ukraine,1p1,1+1,1+1,2014,8.89,oligarch,measured,Ihor Kolomoisky (1+1 Media),,ua_wiki_1p1
 Ukraine,1p1,1+1,1+1,2018,9.43,oligarch,measured,Ihor Kolomoisky (1+1 Media),,tk2019
 Ukraine,1p1,1+1,1+1,2021,9.2,oligarch,measured,Ihor Kolomoisky (1+1 Media),,1p1_2021
 Ukraine,1p1,1+1,1+1,2024,,state,merged,Ihor Kolomoisky (1+1 Media),Joined the United News telethon; its own audience is counted in the telethon's share.,telethon
 Ukraine,1p1,1+1,1+1,2025,,state,merged,Ihor Kolomoisky (1+1 Media),Still part of the United News telethon; its own audience is counted in the telethon’s share.,telethon
+Ukraine,5kanal,5 Kanal,5 Kanal,2004,1.26,indep,measured,"Petro Poroshenko, then an opposition politician",Share for October 2004 only. The main channel that gave airtime to the opposition during the 2004 campaign.,pidruchnyk2004
+Ukraine,ictv,ICTV,ICTV,2004,7.78,statecorp,measured,"Viktor Pinchuk, President Kuchma’s son-in-law","All viewers, not 18–54.",gfk2004
 Ukraine,ictv,ICTV,ICTV,2012,,oligarch,nodata,Viktor Pinchuk (StarLightMedia),No published annual figure found for this audience.,none
 Ukraine,ictv,ICTV,ICTV,2014,,oligarch,nodata,Viktor Pinchuk (StarLightMedia),No published annual figure found for this audience.,none
 Ukraine,ictv,ICTV,ICTV,2018,9.69,oligarch,measured,Viktor Pinchuk (StarLightMedia),,liga_ictv
@@ -94,6 +119,7 @@ Ukraine,ictv,ICTV,ICTV,2021,9.4,oligarch,measured,Viktor Pinchuk (StarLightMedia
 Ukraine,ictv,ICTV,ICTV,2024,,state,merged,Viktor Pinchuk (StarLightMedia),Joined the United News telethon; its own audience is counted in the telethon's share.,telethon
 Ukraine,ictv,ICTV,ICTV,2025,,state,merged,Viktor Pinchuk (StarLightMedia),Still part of the United News telethon; its own audience is counted in the telethon’s share.,telethon
 Ukraine,ictv2,ICTV2,ICTV2,2025,5.9,oligarch,measured,Viktor Pinchuk (StarLightMedia),"Jan. 1–Dec. 14, 2025, including delayed viewing. StarLightMedia’s entertainment channel, launched after ICTV joined the telethon.",slm2025
+Ukraine,inter,Inter,Inter,2004,23.35,statecorp,measured,"Controlled by the SDPU(o) party of Viktor Medvedchuk, President Kuchma’s chief of staff","All viewers, not 18–54.",gfk2004
 Ukraine,inter,Inter,Inter,2012,13.8,oligarch,measured,Dmytro Firtash and partners,,ua_wiki_inter
 Ukraine,inter,Inter,Inter,2014,12.58,oligarch,measured,Dmytro Firtash and partners,,ua_wiki_inter
 Ukraine,inter,Inter,Inter,2018,6.28,oligarch,measured,Dmytro Firtash and partners,,ua_wiki_inter
@@ -104,6 +130,7 @@ Ukraine,newsone,NewsOne,NewsOne,2018,0.61,indep,measured,"Owned by Taras Kozak, 
 Ukraine,newsone,NewsOne,NewsOne,2021,,closed,closed,"Owned by Taras Kozak, an ally of pro-Russian politician Viktor Medvedchuk",Taken off air by sanctions in February 2021.,palikot
 Ukraine,newsone,NewsOne,NewsOne,2024,,closed,closed,"Owned by Taras Kozak, an ally of pro-Russian politician Viktor Medvedchuk",Off air since February 2021.,palikot
 Ukraine,newsone,NewsOne,NewsOne,2025,,closed,closed,"Owned by Taras Kozak, an ally of pro-Russian politician Viktor Medvedchuk",Off air since February 2021.,palikot
+Ukraine,novyi,Novyi Kanal,Novyi,2004,10.11,statecorp,measured,"Viktor Pinchuk, President Kuchma’s son-in-law","All viewers, not 18–54.",gfk2004
 Ukraine,novyi,Novyi Kanal,Novyi,2012,6.24,oligarch,measured,Viktor Pinchuk (StarLightMedia),,ua_wiki_novyi
 Ukraine,novyi,Novyi Kanal,Novyi,2014,6.23,oligarch,measured,Viktor Pinchuk (StarLightMedia),,ua_wiki_novyi
 Ukraine,novyi,Novyi Kanal,Novyi,2018,7.1,oligarch,measured,Viktor Pinchuk (StarLightMedia),,ua_wiki_novyi
@@ -113,6 +140,7 @@ Ukraine,novyi,Novyi Kanal,Novyi,2025,6.7,oligarch,measured,Viktor Pinchuk (StarL
 Ukraine,ntn,NTN,NTN,2018,2.83,oligarch,measured,Inter Media Group (Dmytro Firtash and partners),,ua_wiki_ntn
 Ukraine,ntn,NTN,NTN,2021,2.04,oligarch,measured,Inter Media Group (Dmytro Firtash and partners),,ua_wiki_ntn
 Ukraine,ntn,NTN,NTN,2024,3.6,oligarch,measured,Inter Media Group (Dmytro Firtash and partners),,dm2024
+Ukraine,stb,STB,STB,2004,3.71,statecorp,measured,"Viktor Pinchuk, President Kuchma’s son-in-law","All viewers, not 18–54.",gfk2004
 Ukraine,stb,STB,STB,2012,10.8,oligarch,measured,Viktor Pinchuk (StarLightMedia),,liga_stb
 Ukraine,stb,STB,STB,2014,8.71,oligarch,measured,Viktor Pinchuk (StarLightMedia),,ua_wiki_stb
 Ukraine,stb,STB,STB,2018,8.51,oligarch,measured,Viktor Pinchuk (StarLightMedia),,ua_wiki_stb
@@ -124,9 +152,11 @@ Ukraine,telethon,United News telethon,Telethon,2025,3.15,state,measured,"Run joi
 Ukraine,tet,TET,TET,2018,2.92,oligarch,measured,1+1 Media (Ihor Kolomoisky),,tk2018
 Ukraine,tet,TET,TET,2021,3.0,oligarch,measured,1+1 Media (Ihor Kolomoisky),,1p1_2021
 Ukraine,tet,TET,TET,2024,4.3,oligarch,measured,1+1 Media (Ihor Kolomoisky),,dm2024
+Ukraine,ukraina,Ukraina,Ukraina,2004,4.0,statecorp,measured,"Rinat Akhmetov, backer of the government’s candidate, Viktor Yanukovych","All viewers, not 18–54.",gfk2004
 Ukraine,ukraina,Ukraina,Ukraina,2012,,oligarch,nodata,Rinat Akhmetov (Media Group Ukraine),No published annual figure found for this audience.,none
 Ukraine,ukraina,Ukraina,Ukraina,2014,,oligarch,nodata,Rinat Akhmetov (Media Group Ukraine),No published annual figure found for this audience.,none
 Ukraine,ukraina,Ukraina,Ukraina,2018,11.63,oligarch,measured,Rinat Akhmetov (Media Group Ukraine),,scm2018
 Ukraine,ukraina,Ukraina,Ukraina,2021,7.6,oligarch,measured,Rinat Akhmetov (Media Group Ukraine),,mbr2021
 Ukraine,ukraina,Ukraina,Ukraina,2024,,closed,closed,Rinat Akhmetov (Media Group Ukraine),License annulled July 2022 after Akhmetov's group left the media business.,liga_ukraina
 Ukraine,ukraina,Ukraina,Ukraina,2025,,closed,closed,Rinat Akhmetov (Media Group Ukraine),License annulled July 2022.,liga_ukraina
+Ukraine,ut1,UT-1 (state TV),UT-1,2004,2.81,state,measured,State broadcaster,"All viewers, not 18–54.",gfk2004

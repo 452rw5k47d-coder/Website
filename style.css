@@ -204,6 +204,8 @@ a{color:inherit}
 .tvl-svg.has-hot .tvl-node:not(.is-hot) circle,.tvl-svg.has-hot .tvl-node:not(.is-hot) text{opacity:.35}
 .tvl-label{font:700 10.5px "Helvetica Neue",Helvetica,Arial,sans-serif;fill:#3e464c;pointer-events:none;transition:fill .2s,opacity .2s}
 .tvl-label--state{fill:#7d1a2d}
+.tvl-label--ally{fill:#9b3d50}
+.tvl-node.is-hot .tvl-label--ally:not(.tvl-label--out){fill:#3d0f19}
 .tvl-label--out{fill:var(--text);font-weight:500}
 .tvl-node.is-hot .tvl-label:not(.tvl-label--out){fill:#fff}
 .tvl-tip{position:absolute;z-index:3;pointer-events:none;background:#fff;border:0;border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,.14);padding:8px 10px;font:12.5px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--text);transition:opacity .15s}
@@ -212,7 +214,7 @@ a{color:inherit}
 .tvl-tip__src{opacity:.6;font-size:11px}
 .tvl-legend{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font:12px "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--text);margin:6px 0 0}
 .tvl-legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
-.tvl-legend .k-state{background:rgba(164,36,59,.16);border:1.5px dashed #a4243b}.tvl-legend .k-priv{background:rgba(111,122,130,.16);border:1.5px dashed #6f7a82}.tvl-legend .k-na{border:1.5px dotted rgba(111,122,130,.7)}
+.tvl-legend .k-state{background:rgba(164,36,59,.16);border:1.5px dashed #a4243b}.tvl-legend .k-ally{background:rgba(214,121,139,.16);border:1.5px dashed #d6798b}.tvl-legend .k-priv{background:rgba(111,122,130,.16);border:1.5px dashed #6f7a82}.tvl-legend .k-na{border:1.5px dotted rgba(111,122,130,.7)}
 .body details.tvl-data{margin:10px 0 0;font:13px "Helvetica Neue",Helvetica,Arial,sans-serif}
 .body details.tvl-data summary{cursor:pointer;color:var(--ink)}
 .tvl-table{border-collapse:collapse;width:100%;margin-top:8px;font:12.5px "Helvetica Neue",Helvetica,Arial,sans-serif}
@@ -244,3 +246,6 @@ a{color:inherit}
 .tvl-table td.tg-table__who{text-align:left;white-space:normal}
 /* hover anywhere inside a circle, even hollow ones */
 .tvl-node circle{pointer-events:all}
+.tvl-empty{font:italic 12px "Helvetica Neue",Helvetica,Arial,sans-serif;fill:var(--text);opacity:.55}
+
+.tvl-disclaimer{font:italic 12px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--text);opacity:.75;margin:6px 0 0}

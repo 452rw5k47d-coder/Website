@@ -8,7 +8,7 @@
   const root = d3.select('#chart-tv-landscape');
   if (!DATA || root.empty()) return;
 
-  const YEARS = [2012, 2014, 2018, 2021, 2024, 2025];
+  const YEARS = [1999, 2004, 2012, 2014, 2018, 2021, 2024, 2025];
   const PARTIAL = {};
   const PARTIAL_LONG = {};
   const COUNTRIES = ['Russia', 'Ukraine'];
@@ -18,8 +18,10 @@
     { key: 'indep', label: 'Independent or opposition-owned', short: 'Independent / opposition' },
     { key: 'closed', label: 'Shut down or in exile', short: 'Shut / exiled' },
   ];
-  const STATE = '#a4243b', PRIVATE = '#6f7a82', TEXT = '#0c151d';
+  const STATE = '#a4243b', ALLY = '#d6798b', PRIVATE = '#6f7a82', TEXT = '#0c151d';
   const isStateBand = b => b === 'state' || b === 'statecorp';
+  // state-run = dark red; owned by state companies or government allies = light red; everyone else = gray
+  const colorOf = b => b === 'state' ? STATE : b === 'statecorp' ? ALLY : PRIVATE;
   // channels owned by state companies or Kremlin allies sit in the same column as state-run ones
   const colOf = b => b === 'statecorp' ? 'state' : b;
   const AUDIENCE = d => d.country === 'Russia'
@@ -78,8 +80,19 @@
     tick.classed('is-active', d => d === year).classed('is-past', d => d < year);
     readYear.text(year);
     readNote.text(PARTIAL[year] || '');
-    const narrow = scrub.node().offsetWidth < 420;
-    tickLabel.text(d => (narrow && d !== YEARS[0]) ? '’' + String(d).slice(2) : d);
+    // label each tick by how much room it has: full year, short year, or (when crowded) only the dot
+    const w = scrub.node().offsetWidth - 14;
+    const px = y => pct(y) / 100 * w;
+    const short = d => '\u2019' + String(d).slice(2);
+    tickLabel.text((d, i) => {
+      const gap = Math.min(i > 0 ? px(d) - px(YEARS[i - 1]) : 1e9, i < YEARS.length - 1 ? px(YEARS[i + 1]) - px(d) : 1e9);
+      if (gap >= 40) return d;
+      if (gap >= 21) return i === 0 ? d : short(d);
+      if (d === year) return short(d);
+      const crowded = YEARS.filter((y, j) => Math.abs(j - i) === 1 && Math.abs(px(y) - px(d)) < 21);
+      if (crowded.includes(year)) return '';
+      return i === YEARS.length - 1 ? short(d) : '';
+    });
   }
 
   let timer = null;
@@ -157,7 +170,7 @@
       });
     }
     base.svg.attr('role', 'img').attr('aria-label',
-      'Bubble chart of the largest TV channels in Russia and Ukraine from 2012 to 2025, grouped by who owns them and sized by audience share. Use the year buttons to change the year; a data table follows the chart.');
+      'Bubble chart of the largest TV channels in Russia and Ukraine from 1999 to 2025, grouped by who owns them and sized by audience share. Use the year buttons to change the year; a data table follows the chart.');
     L = { base, cell, r, narrow, nodes: base.g.append('g').attr('class', 'tvl-nodes') };
     positions = {};
     render(0);
@@ -247,15 +260,29 @@
     all.transition(t).attr('opacity', 1).attr('transform', d => `translate(${d.x},${d.y})`);
     all.select('circle').transition(t)
       .attr('r', d => d.rad)
-      .attr('fill', d => isStateBand(d.band) ? STATE : PRIVATE)
-      .attr('stroke', d => isStateBand(d.band) ? STATE : PRIVATE);
+      .attr('fill', d => colorOf(d.band))
+      .attr('stroke', d => colorOf(d.band));
     all.select('text')
       .text(d => labelFor(d))
-      .attr('class', d => 'tvl-label' + (labelOut(d) ? ' tvl-label--out' : '') + (isStateBand(d.band) ? ' tvl-label--state' : ''))
+      .attr('class', d => 'tvl-label' + (labelOut(d) ? ' tvl-label--out' : '') + (d.band === 'state' ? ' tvl-label--state' : d.band === 'statecorp' ? ' tvl-label--ally' : ''))
       .transition(t)
       .attr('y', d => labelOut(d) ? d.rad + 9 : 0);
 
     g.exit().transition(t).attr('opacity', 0).remove();
+
+    // a country with no published figures for the year gets a short note instead of an empty row
+    const missing = COUNTRIES.filter(c => !nodes.some(n => n.country === c));
+    const empty = L.nodes.selectAll('text.tvl-empty').data(missing, d => d);
+    empty.exit().remove();
+    empty.enter().append('text').attr('class', 'tvl-empty').attr('text-anchor', 'middle')
+      .merge(empty)
+      .each(function (c) {
+        const ci = COUNTRIES.indexOf(c);
+        const cells = BANDS.map((b, bi) => L.cell(bi, ci));
+        const x = (d3.min(cells, k => k.x0) + d3.max(cells, k => k.x1)) / 2;
+        const y = (d3.min(cells, k => k.y0) + d3.max(cells, k => k.y1)) / 2;
+        d3.select(this).attr('x', x).attr('y', y).text('No ratings found for ' + year);
+      });
     updateSlider();
     cool();
   }
