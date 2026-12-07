@@ -1,73 +1,107 @@
 country,id,label,short,year,share,band,status,owner,note,source
-Russia,r1,Russia-1,Russia-1,2012,13.3,state,measured,State-owned (VGTRK),,tns2012
-Russia,r1,Russia-1,Russia-1,2014,13.2,state,measured,State-owned (VGTRK),,tns2014
-Russia,r1,Russia-1,Russia-1,2018,12.9,state,measured,State-owned (VGTRK),,ms2018
-Russia,r1,Russia-1,Russia-1,2021,12.9,state,measured,State-owned (VGTRK),,ms2021
-Russia,r1,Russia-1,Russia-1,2024,14.0,state,measured,State-owned (VGTRK),,ms2024
 Russia,c1,Channel One,Ch. One,2012,13.7,state,measured,Majority state-owned; National Media Group holds a minority stake,,tns2012
 Russia,c1,Channel One,Ch. One,2014,14.5,state,measured,Majority state-owned; National Media Group holds a minority stake,,tns2014
 Russia,c1,Channel One,Ch. One,2018,11.8,state,measured,Majority state-owned; National Media Group holds a minority stake,,ms2018
 Russia,c1,Channel One,Ch. One,2021,10.2,state,measured,Majority state-owned; National Media Group holds a minority stake,,ms2021
 Russia,c1,Channel One,Ch. One,2024,7.3,state,measured,Majority state-owned; National Media Group holds a minority stake,,ms2024
-Russia,r24,Russia-24,Rus-24,2012,0.9,state,measured,State-owned (VGTRK),,tns2012
-Russia,r24,Russia-24,Rus-24,2014,3.2,state,measured,State-owned (VGTRK),Share nearly tripled as viewers sought news about Ukraine.,tns2014
-Russia,r24,Russia-24,Rus-24,2018,1.8,state,measured,State-owned (VGTRK),,rospechat2018
-Russia,r24,Russia-24,Rus-24,2021,1.6,state,measured,State-owned (VGTRK),,ms2022
-Russia,r24,Russia-24,Rus-24,2024,2.4,state,measured,State-owned (VGTRK),,ms2024
-Russia,ntv,NTV,NTV,2012,14.0,statecorp,measured,Gazprom-Media (state-controlled Gazprom),,tns2012
-Russia,ntv,NTV,NTV,2014,11.2,statecorp,measured,Gazprom-Media (state-controlled Gazprom),,tns2014
-Russia,ntv,NTV,NTV,2018,9.3,statecorp,measured,Gazprom-Media (state-controlled Gazprom),,ms2018
-Russia,ntv,NTV,NTV,2021,8.6,statecorp,measured,Gazprom-Media (state-controlled Gazprom),,ms2021
-Russia,ntv,NTV,NTV,2024,9.5,statecorp,measured,Gazprom-Media (state-controlled Gazprom),,ms2024
+Russia,c1,Channel One,Ch. One,2025,7.1,state,measured,Majority state-owned; National Media Group holds a minority stake,,ms2025
+Russia,c1,Channel One,Ch. One,2026,7.1,state,measured,Majority state-owned; National Media Group holds a minority stake,Partial year: January–March 2026 only.,ms2026q1
 Russia,ch5,Channel 5,Ch. 5,2012,5.3,statecorp,measured,National Media Group (founded by Putin associate Yuri Kovalchuk),,tns2012
 Russia,ch5,Channel 5,Ch. 5,2014,5.6,statecorp,measured,National Media Group (founded by Putin associate Yuri Kovalchuk),,tns2014
 Russia,ch5,Channel 5,Ch. 5,2018,6.3,statecorp,measured,National Media Group (founded by Putin associate Yuri Kovalchuk),,ms2018
 Russia,ch5,Channel 5,Ch. 5,2021,6.1,statecorp,measured,National Media Group (founded by Putin associate Yuri Kovalchuk),,ms2021
 Russia,ch5,Channel 5,Ch. 5,2024,7.7,statecorp,measured,National Media Group (founded by Putin associate Yuri Kovalchuk),,ms2024
-Russia,ren,REN TV,REN,2012,5.2,statecorp,measured,National Media Group (founded by Putin associate Yuri Kovalchuk),,tns2012
-Russia,ren,REN TV,REN,2014,4.1,statecorp,measured,National Media Group (founded by Putin associate Yuri Kovalchuk),,tns2014
-Russia,ren,REN TV,REN,2018,5.3,statecorp,measured,National Media Group (founded by Putin associate Yuri Kovalchuk),,ms2018
-Russia,ren,REN TV,REN,2021,4.8,statecorp,measured,National Media Group (founded by Putin associate Yuri Kovalchuk),,ms2021
-Russia,ren,REN TV,REN,2024,6.9,statecorp,measured,National Media Group (founded by Putin associate Yuri Kovalchuk),,ms2024
+Russia,ch5,Channel 5,Ch. 5,2025,6.9,statecorp,measured,National Media Group (founded by Putin associate Yuri Kovalchuk),,ms2025
+Russia,ch5,Channel 5,Ch. 5,2026,6.7,statecorp,measured,National Media Group (founded by Putin associate Yuri Kovalchuk),Partial year: January–March 2026 only.,ms2026q1
+Russia,ntv,NTV,NTV,2012,14.0,statecorp,measured,Gazprom-Media (state-controlled Gazprom),,tns2012
+Russia,ntv,NTV,NTV,2014,11.2,statecorp,measured,Gazprom-Media (state-controlled Gazprom),,tns2014
+Russia,ntv,NTV,NTV,2018,9.3,statecorp,measured,Gazprom-Media (state-controlled Gazprom),,ms2018
+Russia,ntv,NTV,NTV,2021,8.6,statecorp,measured,Gazprom-Media (state-controlled Gazprom),,ms2021
+Russia,ntv,NTV,NTV,2024,9.5,statecorp,measured,Gazprom-Media (state-controlled Gazprom),,ms2024
+Russia,ntv,NTV,NTV,2025,9.5,statecorp,measured,Gazprom-Media (state-controlled Gazprom),,ms2025
+Russia,ntv,NTV,NTV,2026,10.7,statecorp,measured,Gazprom-Media (state-controlled Gazprom),Partial year: January–March 2026 only.,ms2026q1
+Russia,r1,Russia-1,Russia-1,2012,13.3,state,measured,State-owned (VGTRK),,tns2012
+Russia,r1,Russia-1,Russia-1,2014,13.2,state,measured,State-owned (VGTRK),,tns2014
+Russia,r1,Russia-1,Russia-1,2018,12.9,state,measured,State-owned (VGTRK),,ms2018
+Russia,r1,Russia-1,Russia-1,2021,12.9,state,measured,State-owned (VGTRK),,ms2021
+Russia,r1,Russia-1,Russia-1,2024,14.0,state,measured,State-owned (VGTRK),,ms2024
+Russia,r1,Russia-1,Russia-1,2025,14.0,state,measured,State-owned (VGTRK),,ms2025
+Russia,r1,Russia-1,Russia-1,2026,13.3,state,measured,State-owned (VGTRK),Partial year: January–March 2026 only.,ms2026q1
+Russia,r24,Russia-24,Rus-24,2012,0.9,state,measured,State-owned (VGTRK),,tns2012
+Russia,r24,Russia-24,Rus-24,2014,3.2,state,measured,State-owned (VGTRK),Share nearly tripled as viewers sought news about Ukraine.,tns2014
+Russia,r24,Russia-24,Rus-24,2018,1.8,state,measured,State-owned (VGTRK),,rospechat2018
+Russia,r24,Russia-24,Rus-24,2021,1.6,state,measured,State-owned (VGTRK),,ms2022
+Russia,r24,Russia-24,Rus-24,2024,2.4,state,measured,State-owned (VGTRK),,ms2024
+Russia,r24,Russia-24,Rus-24,2025,,state,nodata,State-owned (VGTRK),No published 2025 figure found.,none
+Russia,r24,Russia-24,Rus-24,2026,2.4,state,measured,State-owned (VGTRK),Partial year: January–March 2026 only.,ms2026q1
 Russia,rain,TV Rain (Dozhd),Rain,2012,,indep,unmeasured,Independent (Natalya Sindeyeva),Not included in the national ratings panel.,rain
 Russia,rain,TV Rain (Dozhd),Rain,2014,,indep,unmeasured,Independent (Natalya Sindeyeva),Cable and satellite providers dropped the channel in 2014; its viewership fell sevenfold.,paskhalis
 Russia,rain,TV Rain (Dozhd),Rain,2018,,indep,unmeasured,Independent (Natalya Sindeyeva),Not included in the national ratings panel.,rain
 Russia,rain,TV Rain (Dozhd),Rain,2021,,indep,unmeasured,Independent (Natalya Sindeyeva),Not included in the national ratings panel.,rain
 Russia,rain,TV Rain (Dozhd),Rain,2024,,closed,exiled,Independent (Natalya Sindeyeva),Blocked in Russia in March 2022; now broadcasts from abroad (Dutch license since January 2023).,rain
-Ukraine,inter,Inter,Inter,2012,13.8,oligarch,measured,Dmytro Firtash and partners,,ua_wiki_inter
-Ukraine,inter,Inter,Inter,2014,12.58,oligarch,measured,Dmytro Firtash and partners,,ua_wiki_inter
-Ukraine,inter,Inter,Inter,2018,6.28,oligarch,measured,Dmytro Firtash and partners,,ua_wiki_inter
-Ukraine,inter,Inter,Inter,2021,4.74,oligarch,measured,Dmytro Firtash and partners,,ua_wiki_inter
-Ukraine,inter,Inter,Inter,2024,,state,merged,Dmytro Firtash and partners,Joined the United News telethon; its own audience is counted in the telethon's share.,telethon
+Russia,rain,TV Rain (Dozhd),Rain,2025,,closed,exiled,Independent (Natalya Sindeyeva),Broadcasting from abroad since 2022.,rain
+Russia,rain,TV Rain (Dozhd),Rain,2026,,closed,exiled,Independent (Natalya Sindeyeva),Broadcasting from abroad since 2022.,rain
+Russia,ren,REN TV,REN,2012,5.2,statecorp,measured,National Media Group (founded by Putin associate Yuri Kovalchuk),,tns2012
+Russia,ren,REN TV,REN,2014,4.1,statecorp,measured,National Media Group (founded by Putin associate Yuri Kovalchuk),,tns2014
+Russia,ren,REN TV,REN,2018,5.3,statecorp,measured,National Media Group (founded by Putin associate Yuri Kovalchuk),,ms2018
+Russia,ren,REN TV,REN,2021,4.8,statecorp,measured,National Media Group (founded by Putin associate Yuri Kovalchuk),,ms2021
+Russia,ren,REN TV,REN,2024,6.9,statecorp,measured,National Media Group (founded by Putin associate Yuri Kovalchuk),,ms2024
+Russia,ren,REN TV,REN,2025,6.7,statecorp,measured,National Media Group (founded by Putin associate Yuri Kovalchuk),,ms2025
+Russia,ren,REN TV,REN,2026,6.7,statecorp,measured,National Media Group (founded by Putin associate Yuri Kovalchuk),Partial year: January–March 2026 only.,ms2026q1
+Ukraine,112,112 Ukraine,112,2018,0.89,indep,measured,"Owned by Taras Kozak, an ally of pro-Russian politician Viktor Medvedchuk",,tk2018
+Ukraine,112,112 Ukraine,112,2021,,closed,closed,"Owned by Taras Kozak, an ally of pro-Russian politician Viktor Medvedchuk",Taken off air by sanctions in February 2021.,palikot
+Ukraine,112,112 Ukraine,112,2024,,closed,closed,"Owned by Taras Kozak, an ally of pro-Russian politician Viktor Medvedchuk",Off air since February 2021.,palikot
+Ukraine,112,112 Ukraine,112,2025,,closed,closed,"Owned by Taras Kozak, an ally of pro-Russian politician Viktor Medvedchuk",Off air since February 2021.,palikot
+Ukraine,112,112 Ukraine,112,2026,,closed,closed,"Owned by Taras Kozak, an ally of pro-Russian politician Viktor Medvedchuk",Off air since February 2021.,palikot
 Ukraine,1p1,1+1,1+1,2012,9.67,oligarch,measured,Ihor Kolomoisky (1+1 Media),,ua_wiki_1p1
 Ukraine,1p1,1+1,1+1,2014,8.89,oligarch,measured,Ihor Kolomoisky (1+1 Media),,ua_wiki_1p1
 Ukraine,1p1,1+1,1+1,2018,9.43,oligarch,measured,Ihor Kolomoisky (1+1 Media),,tk2019
 Ukraine,1p1,1+1,1+1,2021,9.2,oligarch,measured,Ihor Kolomoisky (1+1 Media),,1p1_2021
 Ukraine,1p1,1+1,1+1,2024,,state,merged,Ihor Kolomoisky (1+1 Media),Joined the United News telethon; its own audience is counted in the telethon's share.,telethon
+Ukraine,1p1,1+1,1+1,2025,,state,merged,Ihor Kolomoisky (1+1 Media),Still part of the United News telethon; its own audience is counted in the telethon’s share.,telethon
+Ukraine,1p1,1+1,1+1,2026,,state,merged,Ihor Kolomoisky (1+1 Media),Still part of the United News telethon; its own audience is counted in the telethon’s share.,telethon
 Ukraine,ictv,ICTV,ICTV,2012,,oligarch,nodata,Viktor Pinchuk (StarLightMedia),No published annual figure found for this audience.,none
 Ukraine,ictv,ICTV,ICTV,2014,,oligarch,nodata,Viktor Pinchuk (StarLightMedia),No published annual figure found for this audience.,none
 Ukraine,ictv,ICTV,ICTV,2018,9.69,oligarch,measured,Viktor Pinchuk (StarLightMedia),,liga_ictv
 Ukraine,ictv,ICTV,ICTV,2021,9.4,oligarch,measured,Viktor Pinchuk (StarLightMedia),,ictv2021
 Ukraine,ictv,ICTV,ICTV,2024,,state,merged,Viktor Pinchuk (StarLightMedia),Joined the United News telethon; its own audience is counted in the telethon's share.,telethon
-Ukraine,stb,STB,STB,2012,10.8,oligarch,measured,Viktor Pinchuk (StarLightMedia),,liga_stb
-Ukraine,stb,STB,STB,2014,8.71,oligarch,measured,Viktor Pinchuk (StarLightMedia),,ua_wiki_stb
-Ukraine,stb,STB,STB,2018,8.51,oligarch,measured,Viktor Pinchuk (StarLightMedia),,ua_wiki_stb
-Ukraine,stb,STB,STB,2021,8.3,oligarch,measured,Viktor Pinchuk (StarLightMedia),,liga_stb
-Ukraine,stb,STB,STB,2024,7.5,oligarch,measured,Viktor Pinchuk (StarLightMedia),Left the telethon in April 2022.,img2024
+Ukraine,ictv,ICTV,ICTV,2025,,state,merged,Viktor Pinchuk (StarLightMedia),Still part of the United News telethon; its own audience is counted in the telethon’s share.,telethon
+Ukraine,ictv,ICTV,ICTV,2026,,state,merged,Viktor Pinchuk (StarLightMedia),Still part of the United News telethon; its own audience is counted in the telethon’s share.,telethon
+Ukraine,ictv2,ICTV2,ICTV2,2025,5.9,oligarch,measured,Viktor Pinchuk (StarLightMedia),"Jan. 1–Dec. 14, 2025, including delayed viewing. StarLightMedia’s entertainment channel, launched after ICTV joined the telethon.",slm2025
+Ukraine,ictv2,ICTV2,ICTV2,2026,,oligarch,pending,Viktor Pinchuk (StarLightMedia),No 2026 year-to-date figure published yet (2025: 5.9%).,none
+Ukraine,inter,Inter,Inter,2012,13.8,oligarch,measured,Dmytro Firtash and partners,,ua_wiki_inter
+Ukraine,inter,Inter,Inter,2014,12.58,oligarch,measured,Dmytro Firtash and partners,,ua_wiki_inter
+Ukraine,inter,Inter,Inter,2018,6.28,oligarch,measured,Dmytro Firtash and partners,,ua_wiki_inter
+Ukraine,inter,Inter,Inter,2021,4.74,oligarch,measured,Dmytro Firtash and partners,,ua_wiki_inter
+Ukraine,inter,Inter,Inter,2024,,state,merged,Dmytro Firtash and partners,Joined the United News telethon; its own audience is counted in the telethon's share.,telethon
+Ukraine,inter,Inter,Inter,2025,,state,merged,Dmytro Firtash and partners,Still part of the United News telethon; its own audience is counted in the telethon’s share.,telethon
+Ukraine,inter,Inter,Inter,2026,,state,merged,Dmytro Firtash and partners,Still part of the United News telethon; its own audience is counted in the telethon’s share.,telethon
+Ukraine,newsone,NewsOne,NewsOne,2018,0.61,indep,measured,"Owned by Taras Kozak, an ally of pro-Russian politician Viktor Medvedchuk",,tk2018
+Ukraine,newsone,NewsOne,NewsOne,2021,,closed,closed,"Owned by Taras Kozak, an ally of pro-Russian politician Viktor Medvedchuk",Taken off air by sanctions in February 2021.,palikot
+Ukraine,newsone,NewsOne,NewsOne,2024,,closed,closed,"Owned by Taras Kozak, an ally of pro-Russian politician Viktor Medvedchuk",Off air since February 2021.,palikot
+Ukraine,newsone,NewsOne,NewsOne,2025,,closed,closed,"Owned by Taras Kozak, an ally of pro-Russian politician Viktor Medvedchuk",Off air since February 2021.,palikot
+Ukraine,newsone,NewsOne,NewsOne,2026,,closed,closed,"Owned by Taras Kozak, an ally of pro-Russian politician Viktor Medvedchuk",Off air since February 2021.,palikot
 Ukraine,novyi,Novyi Kanal,Novyi,2012,6.24,oligarch,measured,Viktor Pinchuk (StarLightMedia),,ua_wiki_novyi
 Ukraine,novyi,Novyi Kanal,Novyi,2014,6.23,oligarch,measured,Viktor Pinchuk (StarLightMedia),,ua_wiki_novyi
 Ukraine,novyi,Novyi Kanal,Novyi,2018,7.1,oligarch,measured,Viktor Pinchuk (StarLightMedia),,ua_wiki_novyi
 Ukraine,novyi,Novyi Kanal,Novyi,2021,7.14,oligarch,measured,Viktor Pinchuk (StarLightMedia),,ua_wiki_novyi
 Ukraine,novyi,Novyi Kanal,Novyi,2024,7.1,oligarch,measured,Viktor Pinchuk (StarLightMedia),,img2024
+Ukraine,novyi,Novyi Kanal,Novyi,2025,6.7,oligarch,measured,Viktor Pinchuk (StarLightMedia),"Jan. 1–Dec. 14, 2025, including delayed viewing.",slm2025
+Ukraine,novyi,Novyi Kanal,Novyi,2026,,oligarch,pending,Viktor Pinchuk (StarLightMedia),No 2026 year-to-date figure published yet (2025: 6.7%).,none
+Ukraine,stb,STB,STB,2012,10.8,oligarch,measured,Viktor Pinchuk (StarLightMedia),,liga_stb
+Ukraine,stb,STB,STB,2014,8.71,oligarch,measured,Viktor Pinchuk (StarLightMedia),,ua_wiki_stb
+Ukraine,stb,STB,STB,2018,8.51,oligarch,measured,Viktor Pinchuk (StarLightMedia),,ua_wiki_stb
+Ukraine,stb,STB,STB,2021,8.3,oligarch,measured,Viktor Pinchuk (StarLightMedia),,liga_stb
+Ukraine,stb,STB,STB,2024,7.5,oligarch,measured,Viktor Pinchuk (StarLightMedia),Left the telethon in April 2022.,img2024
+Ukraine,stb,STB,STB,2025,8.4,oligarch,measured,Viktor Pinchuk (StarLightMedia),"Jan. 1–Dec. 14, 2025, including delayed viewing.",slm2025
+Ukraine,stb,STB,STB,2026,,oligarch,pending,Viktor Pinchuk (StarLightMedia),No 2026 year-to-date figure published yet (2025: 8.4%).,none
+Ukraine,telethon,United News telethon,Telethon,2024,4.4,state,measured,"Run jointly by 1+1, ICTV, Inter, Rada TV and (until May 2024) Pershyi","Combined share of the telethon channels for one week (July 1–7, 2024); no annual figure was published.",detector2024
+Ukraine,telethon,United News telethon,Telethon,2025,3.15,state,measured,"Run jointly by 1+1, ICTV, Inter, Rada TV and (until May 2024) Pershyi",Combined share of the telethon channels for one month (October 2025); no annual figure in this audience was published.,detector2025
+Ukraine,telethon,United News telethon,Telethon,2026,,state,pending,"Run jointly by 1+1, ICTV, Inter, Rada TV and (until May 2024) Pershyi",No 2026 year-to-date figure published yet.,none
 Ukraine,ukraina,Ukraina,Ukraina,2012,,oligarch,nodata,Rinat Akhmetov (Media Group Ukraine),No published annual figure found for this audience.,none
 Ukraine,ukraina,Ukraina,Ukraina,2014,,oligarch,nodata,Rinat Akhmetov (Media Group Ukraine),No published annual figure found for this audience.,none
 Ukraine,ukraina,Ukraina,Ukraina,2018,11.63,oligarch,measured,Rinat Akhmetov (Media Group Ukraine),,scm2018
 Ukraine,ukraina,Ukraina,Ukraina,2021,7.6,oligarch,measured,Rinat Akhmetov (Media Group Ukraine),,mbr2021
 Ukraine,ukraina,Ukraina,Ukraina,2024,,closed,closed,Rinat Akhmetov (Media Group Ukraine),License annulled July 2022 after Akhmetov's group left the media business.,liga_ukraina
-Ukraine,112,112 Ukraine,112,2018,0.89,indep,measured,"Owned by Taras Kozak, an ally of pro-Russian politician Viktor Medvedchuk",,tk2018
-Ukraine,112,112 Ukraine,112,2021,,closed,closed,"Owned by Taras Kozak, an ally of pro-Russian politician Viktor Medvedchuk",Taken off air by sanctions in February 2021.,palikot
-Ukraine,112,112 Ukraine,112,2024,,closed,closed,"Owned by Taras Kozak, an ally of pro-Russian politician Viktor Medvedchuk",Off air since February 2021.,palikot
-Ukraine,newsone,NewsOne,NewsOne,2018,0.61,indep,measured,"Owned by Taras Kozak, an ally of pro-Russian politician Viktor Medvedchuk",,tk2018
-Ukraine,newsone,NewsOne,NewsOne,2021,,closed,closed,"Owned by Taras Kozak, an ally of pro-Russian politician Viktor Medvedchuk",Taken off air by sanctions in February 2021.,palikot
-Ukraine,newsone,NewsOne,NewsOne,2024,,closed,closed,"Owned by Taras Kozak, an ally of pro-Russian politician Viktor Medvedchuk",Off air since February 2021.,palikot
-Ukraine,telethon,United News telethon,Telethon,2024,4.4,state,measured,"Run jointly by 1+1, ICTV, Inter, Rada TV and (until May 2024) Pershyi","Combined share of the telethon channels for one week (July 1–7, 2024); no annual figure was published.",detector2024
+Ukraine,ukraina,Ukraina,Ukraina,2025,,closed,closed,Rinat Akhmetov (Media Group Ukraine),License annulled July 2022.,liga_ukraina
+Ukraine,ukraina,Ukraina,Ukraina,2026,,closed,closed,Rinat Akhmetov (Media Group Ukraine),License annulled July 2022.,liga_ukraina

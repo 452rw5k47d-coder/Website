@@ -1,0 +1,49 @@
+country,source,date,value,survey,label,ref
+Ukraine,TV,2015.5,85,Internews/USAID annual media survey,2015,internews
+Ukraine,TV,2016.5,82,Internews/USAID annual media survey,2016,internews
+Ukraine,TV,2017.5,77,Internews/USAID annual media survey,2017,internews
+Ukraine,TV,2018.5,77,Internews/USAID annual media survey,2018,internews
+Ukraine,TV,2019.5,66,Internews/USAID annual media survey,2019,internews
+Ukraine,TV,2020.5,52,Internews/USAID annual media survey,2020,internews
+Ukraine,TV,2021.5,46,Internews/USAID annual media survey,2021,internews
+Ukraine,TV,2022.5,36,Internews/USAID annual media survey,2022,internews
+Ukraine,TV,2023.5,30,Internews/USAID annual media survey,2023,internews
+Ukraine,TV,2024.5,30,Internews/USAID annual media survey,2024,internews
+Ukraine,TV,2025.5,33,Internews/USAID annual media survey,2025,internews
+Ukraine,TV,2026.5,22,Internews/USAID annual media survey,2026,internews
+Ukraine,Telegram,2021.5,20,Internews/USAID annual media survey,2021,internews
+Ukraine,Telegram,2022.5,60,Internews/USAID annual media survey,2022,internews
+Ukraine,Telegram,2023.5,72,Internews/USAID annual media survey,2023,internews
+Ukraine,Telegram,2024.5,73,Internews/USAID annual media survey,2024,internews
+Ukraine,Telegram,2025.5,72,Internews/USAID annual media survey,2025,internews
+Ukraine,Telegram,2026.5,82,Internews/USAID annual media survey,2026,internews
+Russia,TV,2009.5,94,Levada Center omnibus surveys,2009,levada
+Russia,TV,2013.45,88,Levada Center omnibus surveys,June 2013,levada
+Russia,TV,2014.2,90,Levada Center omnibus surveys,March 2014,levada
+Russia,TV,2015.85,85,Levada Center omnibus surveys,Nov. 2015,levada
+Russia,TV,2016.2,89,Levada Center omnibus surveys,March 2016,levada
+Russia,TV,2016.55,86,Levada Center omnibus surveys,July 2016,levada
+Russia,TV,2018.2,85,Levada Center omnibus surveys,March 2018,levada
+Russia,TV,2019.5,72,Levada Center omnibus surveys,2019,levada
+Russia,TV,2020.7,69,Levada Center omnibus surveys,Sept. 2020,levada
+Russia,TV,2021.55,62,Levada Center omnibus surveys,2021,levada
+Russia,TV,2022.8,64,Levada Center omnibus surveys,Oct. 2022,levada
+Russia,TV,2023.3,64,Levada Center omnibus surveys,April 2023,levada
+Russia,TV,2023.6,54,Levada Center omnibus surveys,Aug. 2023,levada
+Russia,TV,2024.2,65,Levada Center omnibus surveys,March 2024,levada
+Russia,TV,2024.7,60,Levada Center omnibus surveys,Sept. 2024,levada
+Russia,TV,2025.2,61,Levada Center omnibus surveys,March 2025,levada
+Russia,TV,2025.6,60,Levada Center omnibus surveys,Aug. 2025,levada
+Russia,TV,2026.2,61,Levada Center omnibus surveys,March 2026,levada
+Russia,TV,2026.3,56,Levada Center omnibus surveys,April 2026,levada
+Russia,TV,2026.55,55,Levada Center omnibus surveys,July 2026,levada
+Russia,Telegram,2019.2,1,Levada Center omnibus surveys,March 2019,levada
+Russia,Telegram,2022.8,18,Levada Center omnibus surveys,Oct. 2022,levada
+Russia,Telegram,2024.2,24,Levada Center omnibus surveys,March 2024,levada
+Russia,Telegram,2024.7,28,Levada Center omnibus surveys,Sept. 2024,levada
+Russia,Telegram,2025.4,30,Levada Center omnibus surveys,May 2025,levada
+Russia,Telegram,2025.6,26,Levada Center omnibus surveys,Aug. 2025,levada
+Russia,Telegram,2026.1,28,Levada Center omnibus surveys,Feb. 2026,levada
+Russia,Telegram,2026.2,25,Levada Center omnibus surveys,March 2026,levada
+Russia,Telegram,2026.3,18,Levada Center omnibus surveys,April 2026,levada
+Russia,Telegram,2026.55,13,Levada Center omnibus surveys,July 2026,levada

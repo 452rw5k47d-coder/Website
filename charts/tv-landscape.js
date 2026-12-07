@@ -8,7 +8,9 @@
   const root = d3.select('#chart-tv-landscape');
   if (!DATA || root.empty()) return;
 
-  const YEARS = [2012, 2014, 2018, 2021, 2024];
+  const YEARS = [2012, 2014, 2018, 2021, 2024, 2025, 2026];
+  const PARTIAL = { 2026: 'Partial year (see note)' };
+  const PARTIAL_LONG = { 2026: 'partial year: Russian figures cover January to March; Ukrainian figures not yet published' };
   const COUNTRIES = ['Russia', 'Ukraine'];
   const BANDS = [
     { key: 'state', label: 'State-run or state-coordinated', short: 'State-run' },
@@ -20,75 +22,77 @@
   const STATE = '#a4243b', PRIVATE = '#6f7a82', TEXT = '#0c151d';
   const isStateBand = b => b === 'state' || b === 'statecorp';
   const AUDIENCE = d => d.country === 'Russia'
-    ? (d.year <= 2021 ? 'all viewers 4+ in cities of 100,000+' : 'all viewers 4+ across Russia')
+    ? (d.year <= 2021 ? 'all viewers 4+ in cities of 100,000+' : 'all viewers 4+ across Russia') + (d.year === 2026 ? ', Jan.–Mar. 2026' : '')
     : 'viewers 18–54 in cities of 50,000+';
 
   let year = YEARS[0];
   let positions = {}; // id -> {x, y}
 
-  // ---------- controls: play button + draggable year slider ----------
+  // ---------- controls: play button + timeline scrubber ----------
+  // A native range input does the dragging (reliable with mouse, touch and keyboard);
+  // it snaps to the years we have data for. Ticks sit at their real place in time.
   const controls = root.append('div').attr('class', 'tvl-controls');
-  const play = controls.append('button').attr('class', 'tvl-play').attr('type', 'button').text('▶ Play');
-  const track = controls.append('div').attr('class', 'tvl-track')
-    .attr('role', 'slider').attr('tabindex', 0).attr('aria-label', 'Year')
-    .attr('aria-valuemin', YEARS[0]).attr('aria-valuemax', YEARS[YEARS.length - 1]);
-  const pill = track.append('div').attr('class', 'tvl-pill');
-  const stops = track.selectAll('span.tvl-stop').data(YEARS).join('span').attr('class', 'tvl-stop').text(d => d);
+  const play = controls.append('button').attr('class', 'tvl-play').attr('type', 'button')
+    .attr('aria-label', 'Play through the years');
+  const timeline = controls.append('div').attr('class', 'tvl-timeline');
+  const readout = timeline.append('div').attr('class', 'tvl-readout');
+  const readYear = readout.append('span').attr('class', 'tvl-readout__year');
+  const readNote = readout.append('span').attr('class', 'tvl-readout__note');
+  const scrub = timeline.append('div').attr('class', 'tvl-scrub');
+  const range = scrub.append('input').attr('type', 'range').attr('class', 'tvl-range')
+    .attr('min', YEARS[0]).attr('max', YEARS[YEARS.length - 1]).attr('step', 1)
+    .attr('aria-label', 'Year');
+  const pct = y => (y - YEARS[0]) / (YEARS[YEARS.length - 1] - YEARS[0]) * 100;
+  const ticks = scrub.append('div').attr('class', 'tvl-ticks');
+  const tick = ticks.selectAll('button').data(YEARS).join('button').attr('type', 'button')
+    .attr('class', 'tvl-tick').style('left', d => pct(d) + '%')
+    .attr('aria-label', d => 'Show ' + d)
+    .on('click', (e, d) => { stop(); if (d !== year) setYear(d); });
+  tick.append('span').attr('class', 'tvl-tick__mark');
+  const tickLabel = tick.append('span').attr('class', 'tvl-tick__label');
   const holder = root.append('div').attr('class', 'tvl-svg');
   const tip = root.append('div').attr('class', 'tvl-tip').attr('role', 'status').attr('aria-live', 'polite').style('opacity', 0);
 
-  function updateSlider(idx) {
-    const i = idx == null ? YEARS.indexOf(year) : idx;
-    if (!dragging) pill.style('left', (i * 100 / YEARS.length) + '%');
-    stops.classed('is-active', (d, j) => j === i);
-    track.attr('aria-valuenow', year).attr('aria-valuetext', String(year));
-  }
-
-  // drag the box along the timeline; the chart follows as it crosses each year
-  let dragging = false, grab = 0;
-  track.on('pointerdown', e => {
+  const nearest = v => YEARS.reduce((a, b) => Math.abs(b - v) < Math.abs(a - v) ? b : a);
+  range.on('input', function () {
     stop();
-    const rect = track.node().getBoundingClientRect(), seg = rect.width / YEARS.length;
-    const x = e.clientX - rect.left;
-    const pillLeft = YEARS.indexOf(year) * seg;
-    if (x >= pillLeft && x <= pillLeft + seg) grab = x - pillLeft;
-    else { grab = seg / 2; const i = Math.min(YEARS.length - 1, Math.floor(x / seg)); if (YEARS[i] !== year) setYear(YEARS[i], 500); }
-    dragging = true;
-    track.classed('is-dragging', true).node().setPointerCapture(e.pointerId);
-    moveTo(x, rect, seg);
+    const y = nearest(+this.value);
+    this.value = y;
+    if (y !== year) setYear(y, 450);
+    else updateSlider();
   });
-  track.on('pointermove', e => {
-    if (!dragging) return;
-    const rect = track.node().getBoundingClientRect();
-    moveTo(e.clientX - rect.left, rect, rect.width / YEARS.length);
-  });
-  function moveTo(x, rect, seg) {
-    const left = Math.max(0, Math.min(rect.width - seg, x - grab));
-    pill.style('left', left + 'px');
-    const i = Math.round(left / seg);
-    if (YEARS[i] !== year) setYear(YEARS[i], 500);
-    updateSlider(i);
-  }
-  const endDrag = () => {
-    if (!dragging) return;
-    dragging = false; track.classed('is-dragging', false); updateSlider();
-  };
-  track.on('pointerup pointercancel lostpointercapture', endDrag);
-  track.on('keydown', e => {
+  range.on('keydown', function (e) {
     const i = YEARS.indexOf(year);
-    const next = { ArrowRight: i + 1, ArrowUp: i + 1, ArrowLeft: i - 1, ArrowDown: i - 1, Home: 0, End: YEARS.length - 1 }[e.key];
+    const next = { ArrowRight: i + 1, ArrowUp: i + 1, ArrowLeft: i - 1, ArrowDown: i - 1, PageUp: i + 1, PageDown: i - 1, Home: 0, End: YEARS.length - 1 }[e.key];
     if (next == null) return;
     e.preventDefault(); stop();
     const j = Math.max(0, Math.min(YEARS.length - 1, next));
     if (YEARS[j] !== year) setYear(YEARS[j]);
   });
 
+  function updateSlider() {
+    range.property('value', year)
+      .attr('aria-valuetext', String(year) + (PARTIAL_LONG[year] ? ', ' + PARTIAL_LONG[year] : ''));
+    scrub.style('--tvl-pct', pct(year) + '%');
+    tick.classed('is-active', d => d === year).classed('is-past', d => d < year);
+    readYear.text(year);
+    readNote.text(PARTIAL[year] || '');
+    const narrow = scrub.node().offsetWidth < 420;
+    tickLabel.text(d => (narrow && d !== YEARS[0]) ? '’' + String(d).slice(2) : d);
+  }
+
   let timer = null;
-  const STEP = 1100, PLAY_DUR = 650;
-  function stop() { if (timer) { clearInterval(timer); timer = null; play.text('▶ Play'); } }
+  const STEP = 1300, PLAY_DUR = 700;
+  const ICON_PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>';
+  const ICON_PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg>';
+  play.html(ICON_PLAY);
+  function stop() {
+    if (timer) { clearInterval(timer); timer = null; }
+    play.html(ICON_PLAY).attr('aria-label', 'Play through the years').classed('is-playing', false);
+  }
   play.on('click', () => {
     if (timer) return stop();
-    play.text('❚❚ Pause');
+    play.html(ICON_PAUSE).attr('aria-label', 'Pause').classed('is-playing', true);
     if (year === YEARS[YEARS.length - 1]) setYear(YEARS[0], PLAY_DUR);
     timer = setInterval(() => {
       const i = YEARS.indexOf(year);
@@ -234,7 +238,7 @@
 
   function describe(d) {
     const share = d.share == null
-      ? (d.status === 'nodata' ? 'no published figure' : d.status === 'merged' ? 'counted in the telethon' : 'audience not measured')
+      ? (d.status === 'nodata' ? 'no published figure' : d.status === 'pending' ? 'figure not published yet' : d.status === 'merged' ? 'counted in the telethon' : 'audience not measured')
       : `${d.share}% of ${d.country === 'Russia' ? 'viewers' : 'viewers 18–54'}`;
     return `${d.label}, ${d.country}, ${d.year}: ${share}. ${BANDS.find(b => b.key === d.band).label}. ${d.owner}.`;
   }
@@ -242,7 +246,7 @@
   function showTip(e, d) {
     const src = DATA.sources[d.source] || '';
     const share = d.share == null
-      ? ({ nodata: 'No published annual figure found', merged: 'Counted in the United News telethon', closed: 'Off air', exiled: 'Not measured; broadcasting from abroad', unmeasured: 'Not measured by the ratings panel' })[d.status]
+      ? ({ nodata: 'No published figure found', pending: 'Not published yet', merged: 'Counted in the United News telethon', closed: 'Off air', exiled: 'Not measured; broadcasting from abroad', unmeasured: 'Not measured by the ratings panel' })[d.status]
       : `<b>${d.share}%</b> of TV viewers (${AUDIENCE(d)})`;
     tip.html(`<strong>${d.label}</strong> <span class="tvl-tip__yr">${d.year}</span><br>${share}<br><span class="tvl-tip__own">${d.owner}</span>` +
       (d.note ? `<br>${d.note}` : '') + (src ? `<br><span class="tvl-tip__src">Source: ${src}</span>` : ''));
@@ -274,7 +278,7 @@
   if (!tableWrap.empty()) {
     const ids = Array.from(new Set(DATA.rows.map(d => d.id)));
     const tbl = tableWrap.append('table').attr('class', 'tvl-table');
-    tbl.append('thead').append('tr').selectAll('th').data(['Channel', 'Country', ...YEARS]).join('th').text(d => d);
+    tbl.append('thead').append('tr').selectAll('th').data(['Channel', 'Country', ...YEARS]).join('th').text(d => d === 2026 ? '2026*' : d);
     tbl.append('tbody').selectAll('tr').data(ids).join('tr').each(function (id) {
       const rows = DATA.rows.filter(d => d.id === id);
       const tr = d3.select(this);
@@ -282,13 +286,13 @@
       tr.append('td').text(rows[0].country);
       YEARS.forEach(y => {
         const d = rows.find(r => r.year === y);
-        tr.append('td').text(!d ? '—' : d.share != null ? d.share.toFixed(1) + '%' : ({ nodata: 'n/a', merged: 'in telethon', closed: 'off air', exiled: 'exiled', unmeasured: 'not measured' })[d.status]);
+        tr.append('td').text(!d ? '—' : d.share != null ? d.share.toFixed(1) + '%' : ({ nodata: 'n/a', pending: 'not yet', merged: 'in telethon', closed: 'off air', exiled: 'exiled', unmeasured: 'not measured' })[d.status]);
       });
     });
   }
 
   const debounce = (fn, ms) => { let t; return () => { clearTimeout(t); t = setTimeout(fn, ms); }; };
   layout();
-  window.addEventListener('resize', debounce(layout, 200));
+  window.addEventListener('resize', debounce(() => { layout(); updateSlider(); }, 200));
   document.addEventListener('click', e => { if (!root.node().contains(e.target)) cool(); });
 })();
