@@ -90,6 +90,20 @@
 
       <p>In 2022, Ukraine adopted the law "On Media," a key step towards EU membership negotiations.<sup class="fn" id="fnref-28"><a href="#fn-28" aria-label="Note 28">28</a></sup> This law provided a comprehensive overhaul of Ukraine's media landscape, the largest since the 1990s, in accordance with Western media principles.<sup class="fn" id="fnref-29"><a href="#fn-29" aria-label="Note 29">29</a></sup></p>
 
+      <figure class="chart chart--wide" aria-labelledby="chart3-title">
+        <h4 class="graphic-title" id="chart3-title">Who owns the channels people watch</h4>
+        <p class="graphic-prose">The most-watched TV channels in Russia and Ukraine, grouped by owner and sized by their share of the TV audience. Press play or pick a year.</p>
+        <div class="graphic" id="chart-tv-landscape"></div>
+        <p class="tvl-legend"><span><i class="k-state"></i>State-run or state-allied</span><span><i class="k-priv"></i>Private or independent</span><span><i class="k-na"></i>No audience figure (not measured, shut down or counted in the telethon)</span></p>
+        <details class="tvl-data"><summary>See the data</summary><div id="chart-tv-landscape-table"></div></details>
+        <ul class="graphic-footer">
+          <li>Note: Circle sizes compare channels within a country, not across countries. Russian shares are for all viewers 4 and older, measured in cities of 100,000+ through 2021 and across all of Russia in 2024. Ukrainian shares are for viewers 18–54 in cities of 50,000+. Ukraine's 2024 telethon figure covers a single week (July 1–7) because no annual figure was published. ICTV and Ukraina have no published annual figures for 2012 and 2014.</li>
+          <li>Source: Mediascope (formerly TNS Russia); Industrial Television Committee/Nielsen (GfK in 2012); Detector Media; Inter Media Group. Full sources for each figure are in the tooltips.</li>
+          <li>Credit: Tanner Brown</li>
+        </ul>
+      </figure>
+
+
       <p>Today, Russians and Ukrainians are moving away from television and traditional media in favor of social media, notably Telegram. The site allows users to follow a wide range of channels, including state-operated and independent sources.</p>
 
       <p>In early 2026, Russia's media regulator, Roskomnadzor, began throttling Telegram, and by late March many providers were blocking it outright.<sup class="fn" id="fnref-30"><a href="#fn-30" aria-label="Note 30">30</a></sup> The block mirrors others already in place on Instagram, YouTube, and other sites, which restrict access to the platforms domestically. Despite the block, many Russians can circumvent state regulations by using VPNs. A Levada Center poll from March 2026 found nearly half of Russians (49%) still read Telegram news channels at least once a week.<sup class="fn" id="fnref-31"><a href="#fn-31" aria-label="Note 31">31</a></sup></p>
@@ -312,5 +326,10 @@
 
 <script src="../content.js"></script>
 <script src="../site.js"></script>
+<!-- Charts: D3 v7 + chart helper adapted from The Texas Tribune's data-visuals-create (MIT) -->
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="../charts/d3-base.js"></script>
+<script src="../charts/tv-landscape-data.js"></script>
+<script src="../charts/tv-landscape.js"></script>
 </body>
 </html>
