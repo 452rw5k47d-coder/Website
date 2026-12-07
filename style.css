@@ -134,3 +134,13 @@ a{color:inherit}
 .nav-bottom .bar,.nav-bottom .bar+.wrap{display:none}
 .nav-bottom .story{padding-top:clamp(48px,7vw,104px)}
 @media(max-width:600px){.footbar .wrap{justify-content:center}.footbar nav{justify-content:center}}
+
+/* Footnotes (research articles) */
+.body sup.fn{font-size:.6em;line-height:0;vertical-align:super;margin-left:1px;scroll-margin-top:90px}
+.body sup.fn a{text-decoration:none;font:700 1em/1 "Helvetica Neue",Helvetica,Arial,sans-serif;padding:0 1px}
+.body sup.fn a:hover{text-decoration:underline}
+.refs li{scroll-margin-top:24px}
+.refs li:target{background:#f6e3d3;outline:4px solid #f6e3d3}
+.refs .fnback{text-decoration:none;margin-left:3px}
+.refs.bib ul{list-style:none;padding-left:0;font:15px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif}
+.refs.bib li{padding-left:1.4em;text-indent:-1.4em}
